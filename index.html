@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+        select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        .selected-value {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e8;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+            display: none;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dropdown Selection Form</h1>
+
+        <div class="form-group">
+            <label for="options">Choose an option:</label>
+            <select id="options" name="options">
+                <option value="" disabled selected>Please select an option</option>
+                <option value="option1">Option 1 - First Choice</option>
+                <option value="option2">Option 2 - Second Choice</option>
+                <option value="option3">Option 3 - Third Choice</option>
+                <option value="option4">Option 4 - Fourth Choice</option>
+                <option value="option5">Option 5 - Fifth Choice</option>
+            </select>
+        </div>
+
+        <button onclick="showSelection()">Submit Selection</button>
+
+        <div id="selected-value" class="selected-value">
+            <strong>Selected:</strong> <span id="selected-text"></span>
+        </div>
+    </div>
+
+    <script>
+        function showSelection() {
+            const select = document.getElementById('options');
+            const selectedValue = select.value;
+            const selectedText = select.options[select.selectedIndex].text;
+            const resultDiv = document.getElementById('selected-value');
+            const resultText = document.getElementById('selected-text');
+
+            if (selectedValue) {
+                resultText.textContent = selectedText + ' (' + selectedValue + ')';
+                resultDiv.style.display = 'block';
+            } else {
+                alert('Please select an option first!');
+            }
+        }
+
+        // Optional: Add event listener for real-time display
+        document.getElementById('options').addEventListener('change', function() {
+            const select = this;
+            const selectedValue = select.value;
+            const selectedText = select.options[select.selectedIndex].text;
+            const resultDiv = document.getElementById('selected-value');
+            const resultText = document.getElementById('selected-text');
+
+            if (selectedValue) {
+                resultText.textContent = selectedText + ' (' + selectedValue + ')';
+                resultDiv.style.display = 'block';
+            } else {
+                resultDiv.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
